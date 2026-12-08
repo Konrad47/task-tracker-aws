@@ -15,6 +15,10 @@ export class AuthStack extends cdk.Stack {
     });
     const webClient = userPool.addClient('WebClient', {
       generateSecret: false,
+      authFlows: {
+        userSrp: true,
+        userPassword: true,
+      },
     });
     new cdk.CfnOutput(this, 'UserPoolId', {
       value: userPool.userPoolId,
