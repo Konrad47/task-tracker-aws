@@ -8,12 +8,14 @@ import { HealthModule } from './modules/health/health.module';
 import { TasksModule } from './modules/tasks/tasks.module';
 import { EventsModule } from './modules/events/events.module';
 import { ActivityModule } from './modules/activity/activity.module';
+import { validateEnv } from './config/env.validation';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ['../../.env', '.env'],
+      validate: validateEnv,
     }),
     LoggerModule.forRootAsync({
       imports: [ConfigModule],
