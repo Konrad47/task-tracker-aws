@@ -26,6 +26,9 @@ services:
       MONGODB_URI: mongodb://mongo:27017/task-tracker
       PORT: 3001
       DEV_USER_ID: ${DEV_USER_ID:-dev-user}
+      AUTH_MODE: ${AUTH_MODE:-dev}
+      COGNITO_USER_POOL_ID: ${COGNITO_USER_POOL_ID:-}
+      COGNITO_CLIENT_ID: ${COGNITO_CLIENT_ID:-}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
     ports:
       - '3001:3001'

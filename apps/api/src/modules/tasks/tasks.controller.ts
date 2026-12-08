@@ -9,7 +9,6 @@ import {
   Patch,
   Post,
   Query,
-  UseGuards,
 } from '@nestjs/common';
 import {
   createTaskSchema,
@@ -20,12 +19,10 @@ import {
 } from '@task-tracker/shared';
 import { CurrentUserParam } from '../auth/current-user.decorator';
 import type { CurrentUser } from '../auth/current-user';
-import { DevAuthGuard } from '../auth/dev-auth.strategy';
 import { ZodValidationPipe } from '../../common/zod-validation.pipe';
 import { TasksService } from './tasks.service';
 
 @Controller('tasks')
-@UseGuards(DevAuthGuard)
 export class TasksController {
   constructor(private readonly tasksService: TasksService) {}
 
