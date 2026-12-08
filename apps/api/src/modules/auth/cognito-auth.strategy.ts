@@ -1,7 +1,8 @@
-import { CanActivate, ExecutionContext, UnauthorizedException } from '@nestjs/common';
+import { UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { CognitoJwtVerifier } from 'aws-jwt-verify';
 import type { CurrentUser } from './current-user';
+import type { AuthRequest, AuthStrategy } from './auth-strategy';
 
 function createVerifier(config: ConfigService) {
   return CognitoJwtVerifier.create({
@@ -11,19 +12,14 @@ function createVerifier(config: ConfigService) {
   });
 }
 
-export class CognitoAuthGuard implements CanActivate {
+export class CognitoAuthStrategy implements AuthStrategy {
   private readonly verifier: ReturnType<typeof createVerifier>;
 
   constructor(config: ConfigService) {
     this.verifier = createVerifier(config);
   }
 
-  async canActivate(context: ExecutionContext): Promise<boolean> {
-    const request = context.switchToHttp().getRequest<{
-      headers: Record<string, string | string[] | undefined>;
-      user?: CurrentUser;
-    }>();
-
+  async authenticate(request: AuthRequest): Promise<CurrentUser> {
     const header = request.headers.authorization;
     const match = typeof header === 'string' ? /^Bearer (.+)$/i.exec(header) : null;
     if (!match) {
@@ -32,8 +28,7 @@ export class CognitoAuthGuard implements CanActivate {
 
     try {
       const payload = await this.verifier.verify(match[1]);
-      request.user = { id: payload.sub };
-      return true;
+      return { id: payload.sub };
     } catch {
       throw new UnauthorizedException('Invalid token');
     }

@@ -1,6 +1,6 @@
 import { type ExecutionContext, UnauthorizedException } from '@nestjs/common';
 import { type ConfigService } from '@nestjs/config';
-import { DevAuthGuard } from './dev-auth.guard';
+import { DevAuthGuard } from './dev-auth.strategy';
 
 function createContext(headers: Record<string, string | string[] | undefined>) {
   const request: {

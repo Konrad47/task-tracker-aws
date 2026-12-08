@@ -1,24 +1,26 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { CognitoAuthGuard } from './cognito-auth.guard';
-import { DevAuthGuard } from './dev-auth.guard';
+import { Reflector } from '@nestjs/core';
+import { AuthStrategy, type AuthRequest } from './auth-strategy';
+import { IS_PUBLIC_KEY } from './public.decorator';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-  private readonly delegate: CanActivate;
+  constructor(
+    private readonly strategy: AuthStrategy,
+    private readonly reflector: Reflector,
+  ) {}
 
-  constructor(config: ConfigService) {
-    const mode = config.get<string>('AUTH_MODE');
-    if (mode === 'dev') {
-      this.delegate = new DevAuthGuard(config);
-    } else if (mode === 'cognito') {
-      this.delegate = new CognitoAuthGuard(config);
-    } else {
-      throw new Error(`AUTH_MODE must be "dev" or "cognito", got: ${mode}`);
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
+    if (isPublic) {
+      return true;
     }
-  }
 
-  canActivate(context: ExecutionContext) {
-    return this.delegate.canActivate(context);
+    const request = context.switchToHttp().getRequest<AuthRequest>();
+    request.user = await this.strategy.authenticate(request);
+    return true;
   }
 }
