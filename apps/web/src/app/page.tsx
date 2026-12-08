@@ -1,3 +1,4 @@
+import { AuthGate } from '@/features/auth/auth-gate';
 import { TaskBoard } from '@/features/tasks/task-board';
 
 export default function Home() {
@@ -9,7 +10,9 @@ export default function Home() {
           Create tasks, filter by status, and keep work moving.
         </p>
       </header>
-      <TaskBoard />
+      <AuthGate>
+        <TaskBoard />
+      </AuthGate>
     </main>
   );
 }
