@@ -59,4 +59,4 @@ jobs:
       - run: pnpm build
         env:
           NEXT_PUBLIC_API_URL: http://localhost:3001
-          NEXT_PUBLIC_DEV_USER_ID: dev-user
+          NEXT_PUBLIC_AUTH_MODE: dev
