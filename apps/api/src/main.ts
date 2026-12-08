@@ -15,7 +15,7 @@ async function bootstrap() {
   app.enableCors({
     origin: origins,
     credentials: true,
-    allowedHeaders: ['Content-Type', 'x-user-id'],
+    allowedHeaders: ['Content-Type', 'x-user-id', 'Authorization'],
   });
 
   const port = Number(process.env.PORT ?? 3001);
