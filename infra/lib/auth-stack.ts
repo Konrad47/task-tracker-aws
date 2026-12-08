@@ -19,6 +19,17 @@ export class AuthStack extends cdk.Stack {
         userSrp: true,
         userPassword: true,
       },
+      oAuth: {
+        flows: {
+          authorizationCodeGrant: true,
+        },
+        scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL],
+        callbackUrls: ['http://localhost:3000/'],
+        logoutUrls: ['http://localhost:3000/'],
+      },
+    });
+    const domain = userPool.addDomain('Domain', {
+      cognitoDomain: { domainPrefix: 'task-tracker-konrad' },
     });
     new cdk.CfnOutput(this, 'UserPoolId', {
       value: userPool.userPoolId,
@@ -29,5 +40,6 @@ export class AuthStack extends cdk.Stack {
     new cdk.CfnOutput(this, 'UserPoolProviderName', {
       value: userPool.userPoolProviderName,
     });
+    new cdk.CfnOutput(this, 'CognitoDomain', { value: domain.baseUrl() });
   }
 }
