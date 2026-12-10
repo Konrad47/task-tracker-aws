@@ -15,6 +15,15 @@ export class InfraStack extends cdk.Stack {
       enforceSSL: true,
       removalPolicy: cdk.RemovalPolicy.DESTROY,
       autoDeleteObjects: true,
+      cors: [
+        {
+          allowedOrigins: ['http://localhost:3000'],
+          allowedMethods: [s3.HttpMethods.PUT, s3.HttpMethods.GET],
+          allowedHeaders: ['content-type'],
+          exposedHeaders: ['ETag'],
+          maxAge: 3000,
+        },
+      ],
     });
     const dbUri = new ssm.StringParameter(this, 'DbUriParameter', {
       parameterName: '/task-tracker/dev/mongodb-uri',
