@@ -9,5 +9,6 @@ import { EventsModule } from '../events/events.module';
   imports: [EventsModule, MongooseModule.forFeature([{ name: Task.name, schema: TaskSchema }])],
   controllers: [TasksController],
   providers: [TasksService],
+  exports: [TasksService],
 })
 export class TasksModule {}
