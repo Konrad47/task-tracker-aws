@@ -1,4 +1,5 @@
 export * from './task';
+export * from './attachment';
 
 export const API_PREFIX = '/api';
 export const API_ROUTES = {
