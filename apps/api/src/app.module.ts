@@ -9,6 +9,7 @@ import { TasksModule } from './modules/tasks/tasks.module';
 import { EventsModule } from './modules/events/events.module';
 import { ActivityModule } from './modules/activity/activity.module';
 import { validateEnv } from './config/env.validation';
+import { AttachmentsModule } from './modules/attachments/attachments.module';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { validateEnv } from './config/env.validation';
     TasksModule,
     EventsModule,
     ActivityModule,
+    AttachmentsModule,
   ],
 })
 export class AppModule {}
